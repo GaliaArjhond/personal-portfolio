@@ -1,0 +1,82 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getCollection } from "astro:content";
+import { Terminal, Calendar, Tag } from "lucide-astro";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<MainLayout
+  title="Blog | Rjhond"
+  description="Technical notes on cybersecurity, software development, and systems."
+>
+  <main class="mx-auto max-w-5xl px-6 py-16">
+
+    <header class="mb-12">
+      <p class="font-mono text-accent-cyan text-sm mb-3">
+        <Terminal size={14} class="inline mr-2" />
+        02 / TECHNICAL ARCHIVE
+      </p>
+      <h1 class="text-4xl md:text-5xl font-bold tracking-tight">
+        Technical Archive.
+      </h1>
+      <p class="text-text-secondary mt-4 max-w-2xl">
+        Notes on cybersecurity, Linux, networking, programming,
+        and software engineering. Learning in public.
+      </p>
+    </header>
+
+    <section class="space-y-8">
+      {posts.map((post) => (
+        <article class="bg-surface border border-border p-6 rounded-xl hover:border-accent-cyan transition-colors">
+          <div class="flex flex-wrap gap-4 text-sm text-text-muted mb-4">
+            <span class="flex items-center gap-1">
+              <Calendar size={14} />
+              {post.data.pubDate.toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </span>
+            {post.data.tags.map((tag) => (
+              <span class="flex items-center gap-1 border border-border px-2 py-1 rounded text-xs">
+                <Tag size={10} />
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <h2 class="text-xl font-semibold text-text-primary mb-3">
+            <a
+              href={`/blog/${post.slug}`}
+              class="hover:text-accent-yellow transition-colors"
+            >
+              {post.data.title}
+            </a>
+          </h2>
+
+          <p class="text-text-secondary leading-7 mb-4">
+            {post.data.description}
+          </p>
+
+          <a
+            href={`/blog/${post.slug}`}
+            class="font-mono text-sm text-accent-cyan hover:text-accent-yellow transition-colors inline-flex items-center gap-1"
+          >
+            Read more <Terminal size={12} />
+          </a>
+        </article>
+      ))}
+    </section>
+
+    {posts.length === 0 && (
+      <div class="text-center py-12 text-text-muted">
+        <Terminal class="text-accent-cyan text-4xl mb-4" size={40} />
+        <p>No posts yet. Check back soon.</p>
+      </div>
+    )}
+
+  </main>
+</MainLayout>

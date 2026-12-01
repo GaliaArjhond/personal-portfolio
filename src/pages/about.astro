@@ -1,0 +1,144 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import TerminalPanel from "../components/TerminalPanel.astro";
+import { Terminal, Coffee, Shield, Code2, BookOpen } from "lucide-astro";
+---
+
+<MainLayout
+  title="About | Rjhond"
+  description="Computer Science student interested in software development, cybersecurity, and game development."
+>
+  <main class="mx-auto max-w-5xl px-6 py-16">
+
+    <header class="mb-12">
+      <p class="font-mono text-accent-cyan text-sm mb-3">
+        <Terminal size={14} class="inline mr-2" />
+        01 / ABOUT
+      </p>
+      <h1 class="text-4xl md:text-5xl font-bold tracking-tight">
+        A little about me.
+      </h1>
+    </header>
+
+    <section class="grid md:grid-cols-2 gap-12 mb-16">
+      <div>
+        <p class="text-text-secondary leading-8 mb-6">
+          I'm a Computer Science student and aspiring software developer.
+          My interests span software development, cybersecurity, and game development —
+          fields that all share a common thread: understanding how systems work.
+        </p>
+
+        <p class="text-text-secondary leading-8 mb-6">
+          I enjoy the process of building things that solve real problems,
+          whether that's a web application, a security tool, or a game mechanic.
+          The satisfaction comes from taking a vague idea and turning it into
+          working code through iteration and learning.
+        </p>
+
+        <p class="text-text-secondary leading-8">
+          Outside of code, you'll find me reading technical books, exploring
+          cybersecurity labs, experimenting with game prototypes, or simply
+          enjoying a quiet evening with coffee while rain falls outside.
+        </p>
+      </div>
+
+      <TerminalPanel />
+    </section>
+
+    <section class="border-t border-border pt-12 mb-16">
+      <h2 class="text-2xl font-semibold text-text-primary mb-8">
+        Currently Focused On
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="bg-surface border border-border p-6 rounded-xl">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="bg-accent-cyan/10 p-3 rounded-lg">
+              <Code2 class="text-accent-cyan" size={24} />
+            </div>
+          </div>
+          <h3 class="font-semibold text-lg text-text-primary mb-2">Software Development</h3>
+          <p class="text-text-secondary text-sm leading-6">
+            Building full-stack applications with modern frameworks.
+            Focus on clean architecture, type safety, and developer experience.
+          </p>
+        </article>
+
+        <article class="bg-surface border border-border p-6 rounded-xl">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="bg-accent-cyan/10 p-3 rounded-lg">
+              <Shield class="text-accent-cyan" size={24} />
+            </div>
+          </div>
+          <h3 class="font-semibold text-lg text-text-primary mb-2">Cybersecurity</h3>
+          <p class="text-text-secondary text-sm leading-6">
+            Learning offensive and defensive security.
+            Network protocols, Linux internals, binary exploitation, web app security.
+          </p>
+        </article>
+
+        <article class="bg-surface border border-border p-6 rounded-xl">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="bg-accent-amber/10 p-3 rounded-lg">
+              <BookOpen class="text-accent-amber" size={24} />
+            </div>
+          </div>
+          <h3 class="font-semibold text-lg text-text-primary mb-2">Continuous Learning</h3>
+          <p class="text-text-secondary text-sm leading-6">
+            Reading systems programming books, completing CTF challenges,
+            contributing to open source, and documenting the journey.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="border-t border-border pt-12">
+      <h2 class="text-2xl font-semibold text-text-primary mb-8">
+        Technical Background
+      </h2>
+
+      <div class="space-y-6">
+        <div class="bg-surface border border-border p-6 rounded-xl">
+          <h3 class="font-semibold text-lg text-text-primary mb-3 flex items-center gap-2">
+            <Terminal class="text-accent-cyan" size={18} />
+            Education
+          </h3>
+          <p class="text-text-secondary">
+            Bachelor of Science in Computer Science — coursework in algorithms,
+            data structures, operating systems, computer networks, databases,
+            and software engineering.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-border p-6 rounded-xl">
+          <h3 class="font-semibold text-lg text-text-primary mb-3 flex items-center gap-2">
+            <Terminal class="text-accent-cyan" size={18} />
+            Languages & Tools
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            {["Python", "TypeScript", "Dart", "C", "SQL", "Bash", "Git", "Docker", "Linux", "Flutter", "FastAPI", "PostgreSQL", "Astro", "Tailwind CSS"].map((tech) => (
+              <span class="bg-bg-secondary border border-border px-3 py-1 rounded text-sm font-mono text-accent-cyan">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div class="bg-surface border border-border p-6 rounded-xl">
+          <h3 class="font-semibold text-lg text-text-primary mb-3 flex items-center gap-2">
+            <Terminal class="text-accent-cyan" size={18} />
+            Learning Now
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            {["Rust", "Assembly (x86-64)", "Network Protocols", "Binary Exploitation", "Game Engine Architecture"].map((topic) => (
+              <span class="bg-accent-amber/10 border border-accent-amber/30 px-3 py-1 rounded text-sm font-mono text-accent-amber">
+                {topic}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</MainLayout>

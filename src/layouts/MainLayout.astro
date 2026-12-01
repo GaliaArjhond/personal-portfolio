@@ -1,30 +1,18 @@
 ---
 import "../styles/global.css";
-
 interface Props {
-  title?: string;
-  description?: string;
+  title: string;
 }
-
-const {
-  title = "Rjhond | Software Developer",
-  description = "Software developer exploring cybersecurity and game development."
-} = Astro.props;
+const { title } = Astro.props;
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#090d0b" />
-
     <title>{title}</title>
   </head>
-
-  <body class="antialiased">
+  <body>
     <slot />
   </body>
 </html>

@@ -1,0 +1,103 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { Terminal, Mail, Github, Linkedin, FileText, ArrowUpRight } from "lucide-astro";
+---
+
+<MainLayout
+  title="Contact | Rjhond"
+  description="Get in touch for collaborations, questions, or opportunities."
+>
+  <main class="mx-auto max-w-5xl px-6 py-16">
+
+    <header class="mb-12">
+      <p class="font-mono text-accent-cyan text-sm mb-3">
+        <Terminal size={14} class="inline mr-2" />
+        03 / CONTACT
+      </p>
+      <h1 class="text-4xl md:text-5xl font-bold tracking-tight">
+        Let's connect.
+      </h1>
+      <p class="text-text-secondary mt-4 max-w-2xl">
+        Open to internships, collaborations, and interesting conversations
+        about software, security, or games.
+      </p>
+    </header>
+
+    <section class="grid md:grid-cols-2 gap-12">
+      <div class="space-y-6">
+        <a
+          href="mailto:arjhondgalia8@gmail.com"
+          class="flex items-center gap-4 p-5 bg-surface border border-border rounded-xl hover:border-accent-cyan transition-colors"
+        >
+          <div class="bg-accent-cyan/10 p-3 rounded-lg">
+            <Mail class="text-accent-cyan" size={22} />
+          </div>
+          <div>
+            <p class="text-text-muted text-sm font-mono">Primary</p>
+            <p class="text-text-primary font-medium">arjhondgalia8@gmail.com</p>
+          </div>
+        </a>
+
+        <a
+          href="https://github.com/GaliaArjhond"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-4 p-5 bg-surface border border-border rounded-xl hover:border-accent-cyan transition-colors"
+        >
+          <div class="bg-accent-cyan/10 p-3 rounded-lg">
+            <Github class="text-accent-cyan" size={22} />
+          </div>
+          <div>
+            <p class="text-text-muted text-sm font-mono">Code & Projects</p>
+            <p class="text-text-primary font-medium">github.com/GaliaArjhond</p>
+          </div>
+        </a>
+
+        <a
+          href="https://linkedin.com/in/galia-arjhond"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-4 p-5 bg-surface border border-border rounded-xl hover:border-accent-cyan transition-colors"
+        >
+          <div class="bg-accent-cyan/10 p-3 rounded-lg">
+            <Linkedin class="text-accent-cyan" size={22} />
+          </div>
+          <div>
+            <p class="text-text-muted text-sm font-mono">Professional</p>
+            <p class="text-text-primary font-medium">linkedin.com/in/galia-arjhond</p>
+          </div>
+        </a>
+
+        <a
+          href="/resume.pdf"
+          class="flex items-center gap-4 p-5 bg-surface border border-border rounded-xl hover:border-accent-amber transition-colors"
+        >
+          <div class="bg-accent-amber/10 p-3 rounded-lg">
+            <FileText class="text-accent-amber" size={22} />
+          </div>
+          <div>
+            <p class="text-text-muted text-sm font-mono">Résumé</p>
+            <p class="text-text-primary font-medium">Download PDF</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="bg-surface border border-border p-8 rounded-xl">
+        <h3 class="font-semibold text-lg text-text-primary mb-6 flex items-center gap-2">
+          <Terminal class="text-accent-cyan" size={18} />
+          PGP Public Key
+        </h3>
+        <p class="text-text-secondary text-sm mb-4">
+          For encrypted communication. Fingerprint:
+        </p>
+        <code class="font-mono text-xs text-text-muted bg-bg-secondary p-4 rounded block break-all">
+          0x0000000000000000
+        </code>
+        <p class="text-text-muted text-xs mt-4">
+          (Placeholder — replace with actual key when available)
+        </p>
+      </div>
+    </section>
+
+  </main>
+</MainLayout>

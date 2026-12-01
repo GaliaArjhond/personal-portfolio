@@ -22,3 +22,21 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# OPTIONAL: Add these entries to the repository's .gitignore
+# only if you want these local project instructions and internal planning docs
+# to remain on this computer and not be committed to Git.
+
+# Claude Code project instructions
+/CLAUDE.md
+
+# Private internal documentation
+/docs/SECURITY.md
+/docs/ARCHITECTURE.md
+/docs/DESIGN_SYSTEM.md
+/docs/CONTENT_GUIDELINES.md
+/docs/OPERATIONS.md
+
+# If you want the entire docs directory private instead, use this single rule
+# and remove the individual docs rules above:
+# /docs/

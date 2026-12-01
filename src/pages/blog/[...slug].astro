@@ -1,48 +1,88 @@
 ---
-import { getCollection, render } from "astro:content";
 import MainLayout from "../../layouts/MainLayout.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { Terminal, Calendar, Tag, ArrowLeft } from "lucide-astro";
 
 export async function getStaticPaths() {
-  const posts = await getCollection(
-    "blog",
-    post => !post.data.draft
-  );
-
-  return posts.map(post => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  const posts = await getCollection("blog");
+  return posts
+    .filter((post) => !post.data.draft)
+    .map((post) => ({
+      params: { slug: post.slug },
+      props: { post },
+    }));
 }
 
+type Props = {
+  post: CollectionEntry<"blog">;
+};
+
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content } = await post.render();
 ---
 
 <MainLayout
-  title={`${post.data.title} | Your Name`}
+  title={`${post.data.title} | Rjhond`}
   description={post.data.description}
 >
-  <main class="max-w-3xl mx-auto px-6 py-20">
+  <main class="mx-auto max-w-3xl px-6 py-16">
 
-    <a href="/blog" class="text-accent text-sm font-mono">
-      ← Back to articles
+    <a
+      href="/blog"
+      class="inline-flex items-center gap-2 text-text-muted hover:text-text-primary transition-colors font-mono text-sm mb-8"
+    >
+      <ArrowLeft size={14} /> Back to Archive
     </a>
 
-    <p class="text-accent font-mono text-sm mt-12">
-      {post.data.category}
-    </p>
+    <header class="mb-10 pb-6 border-b border-border">
+      <div class="flex flex-wrap gap-4 text-sm text-text-muted mb-4">
+        <span class="flex items-center gap-1">
+          <Calendar size={14} />
+          {post.data.pubDate.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })}
+        </span>
+        {post.data.updatedDate && (
+          <span class="flex items-center gap-1">
+            Updated: {post.data.updatedDate.toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })}
+          </span>
+        )}
+      </div>
 
-    <h1 class="text-4xl font-bold mt-4">
-      {post.data.title}
-    </h1>
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-text-primary mb-4">
+        {post.data.title}
+      </h1>
 
-    <p class="text-muted mt-4">
-      {post.data.description}
-    </p>
+      <p class="text-text-secondary leading-7 max-w-2xl">
+        {post.data.description}
+      </p>
 
-    <article class="prose prose-invert mt-12 max-w-none">
+      <div class="flex flex-wrap gap-2 mt-6">
+        {post.data.tags.map((tag) => (
+          <span class="flex items-center gap-1 border border-border px-3 py-1 rounded text-sm">
+            <Tag size={12} />
+            {tag}
+          </span>
+        ))}
+      </div>
+    </header>
+
+    <article class="prose prose-invert max-w-none">
       <Content />
     </article>
+
+    <footer class="mt-12 pt-6 border-t border-border">
+      <p class="text-text-muted text-sm font-mono">
+        <Terminal size={12} class="inline mr-1" />
+        Published on {post.data.pubDate.toLocaleDateString()}
+      </p>
+    </footer>
 
   </main>
 </MainLayout>

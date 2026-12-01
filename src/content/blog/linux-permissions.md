@@ -2,11 +2,7 @@
 title: "Understanding Linux File Permissions"
 description: "An introduction to Linux file permissions and access control."
 pubDate: 2026-12-01
-category: "Cybersecurity"
-tags:
-  - Linux
-  - Security
-  - Fundamentals
+tags: ["Linux", "Security", "Fundamentals"]
 draft: true
 ---
 

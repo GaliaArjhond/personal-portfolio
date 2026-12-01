@@ -1,5 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import TerminalPanel from "../components/TerminalPanel.astro";
 import { Terminal, Github, ArrowUpRight, Shield, Code2 } from "lucide-astro";
 ---
 
@@ -26,61 +27,65 @@ import { Terminal, Github, ArrowUpRight, Shield, Code2 } from "lucide-astro";
     </header>
 
     <!-- Hero -->
-    <section class="py-28 md:py-36">
+    <section class="py-28 md:py-36 grid md:grid-cols-2 gap-12 items-start">
 
-      <p class="font-mono text-sm text-accent mb-5">
-        <Terminal size={15} class="inline mr-2" />
-        Hello, World. / Welcome to my portfolio
-      </p>
+      <div>
+        <p class="font-mono text-sm text-accent-cyan mb-5">
+          <Terminal size={15} class="inline mr-2" />
+          Hello, World. / Welcome to my portfolio
+        </p>
 
-      <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-tight max-w-3xl">
-        Building software.
-        <span class="text-accent">Exploring security.</span>
-        Creating things.
-      </h1>
+        <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-tight max-w-3xl">
+          Building software.
+          <span class="text-accent-yellow">Exploring security.</span>
+          Creating things.
+        </h1>
 
-      <p class="text-muted mt-7 max-w-xl leading-8">
-        I'm a Computer Science student and aspiring software developer
-        interested in cybersecurity, application development,
-        and game development.
-      </p>
+        <p class="text-text-secondary mt-7 max-w-xl leading-8">
+          I'm a Computer Science student and aspiring software developer
+          interested in cybersecurity, application development,
+          and game development.
+        </p>
 
-      <div class="flex flex-wrap gap-4 mt-9">
+        <div class="flex flex-wrap gap-4 mt-9">
 
-        <a
-          href="/projects"
-          class="bg-accent text-background px-5 py-3 rounded-md font-medium text-sm hover:opacity-90"
-        >
-          Explore Projects
-          <ArrowUpRight size={16} class="inline ml-2" />
-        </a>
+          <a
+            href="/projects"
+            class="bg-accent-yellow text-bg px-5 py-3 rounded-md font-medium text-sm hover:opacity-90"
+          >
+            Explore Projects
+            <ArrowUpRight size={16} class="inline ml-2" />
+          </a>
 
-        <a
-          href="https://github.com/GaliaArjhond"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="border border-border px-5 py-3 rounded-md text-sm"
-        >
-          <Github size={16} class="inline mr-2" />
-          GitHub
-        </a>
+          <a
+            href="https://github.com/GaliaArjhond"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="border border-border px-5 py-3 rounded-md text-sm text-text-primary"
+          >
+            <Github size={16} class="inline mr-2" />
+            GitHub
+          </a>
 
+        </div>
       </div>
+
+      <TerminalPanel />
 
     </section>
 
     <!-- About -->
     <section id="about" class="py-16 border-t border-border">
 
-      <p class="font-mono text-accent text-sm mb-4">
+      <p class="font-mono text-accent-yellow text-sm mb-4">
         01 / ABOUT
       </p>
 
-      <h2 class="text-3xl font-semibold mb-5">
+      <h2 class="text-3xl font-semibold mb-5 text-text-primary">
         A little about me.
       </h2>
 
-      <p class="text-muted leading-8 max-w-2xl">
+      <p class="text-text-secondary leading-8 max-w-2xl">
         I'm interested in understanding how software works,
         how systems communicate, and how technology can
         solve practical problems.
@@ -91,33 +96,33 @@ import { Terminal, Github, ArrowUpRight, Shield, Code2 } from "lucide-astro";
     <!-- Areas of Interest -->
     <section class="py-16 border-t border-border">
 
-      <p class="font-mono text-accent text-sm mb-4">
+      <p class="font-mono text-accent-yellow text-sm mb-4">
         02 / INTERESTS
       </p>
 
       <div class="grid md:grid-cols-3 gap-5">
 
         <article class="bg-surface border border-border p-6 rounded-lg">
-          <Code2 class="text-accent mb-5" size={25} />
-          <h3 class="font-semibold text-lg">Software Development</h3>
-          <p class="text-muted text-sm mt-3 leading-6">
+          <Code2 class="text-accent-cyan mb-5" size={25} />
+          <h3 class="font-semibold text-lg text-text-primary">Software Development</h3>
+          <p class="text-text-secondary text-sm mt-3 leading-6">
             Building applications and exploring software architecture.
           </p>
         </article>
 
         <article class="bg-surface border border-border p-6 rounded-lg">
-          <Shield class="text-accent mb-5" size={25} />
-          <h3 class="font-semibold text-lg">Cybersecurity</h3>
-          <p class="text-muted text-sm mt-3 leading-6">
+          <Shield class="text-accent-cyan mb-5" size={25} />
+          <h3 class="font-semibold text-lg text-text-primary">Cybersecurity</h3>
+          <p class="text-text-secondary text-sm mt-3 leading-6">
             Learning networking, Linux, system security,
             and ethical hacking.
           </p>
         </article>
 
         <article class="bg-surface border border-border p-6 rounded-lg">
-          <Terminal class="text-accent mb-5" size={25} />
-          <h3 class="font-semibold text-lg">Game Development</h3>
-          <p class="text-muted text-sm mt-3 leading-6">
+          <Terminal class="text-accent-cyan mb-5" size={25} />
+          <h3 class="font-semibold text-lg text-text-primary">Game Development</h3>
+          <p class="text-text-secondary text-sm mt-3 leading-6">
             Exploring Unity, programming, and game mechanics.
           </p>
         </article>
@@ -129,28 +134,28 @@ import { Terminal, Github, ArrowUpRight, Shield, Code2 } from "lucide-astro";
     <!-- Contact -->
     <section id="contact" class="py-20 border-t border-border">
 
-      <p class="font-mono text-accent text-sm mb-4">
+      <p class="font-mono text-accent-yellow text-sm mb-4">
         03 / CONTACT
       </p>
 
-      <h2 class="text-3xl font-semibold">
+      <h2 class="text-3xl font-semibold text-text-primary">
         Let's connect.
       </h2>
 
-      <p class="text-muted mt-4">
+      <p class="text-text-secondary mt-4">
         Interested in working together or discussing technology?
       </p>
 
       <a
         href="mailto:arjhondgalia8@gmail.com"
-        class="inline-block mt-7 text-accent font-mono"
+        class="inline-block mt-7 text-accent-yellow font-mono"
       >
         arjhondgalia8@gmail.com →
       </a>
 
     </section>
 
-    <footer class="border-t border-border py-7 text-center text-muted text-xs font-mono">
+    <footer class="border-t border-border py-7 text-center text-text-muted text-xs font-mono">
       © {new Date().getFullYear()} Rjhond. Built with Astro.
     </footer>
 
