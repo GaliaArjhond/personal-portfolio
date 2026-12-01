@@ -1,11 +1,158 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import MainLayout from "../layouts/MainLayout.astro";
+import { Terminal, Github, ArrowUpRight, Shield, Code2 } from "lucide-astro";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<MainLayout
+  title="Rjhond | Software Developer"
+  description="Software developer interested in cybersecurity and game development."
+>
+  <main class="mx-auto max-w-5xl px-6">
+
+    <!-- Navigation -->
+    <header class="flex items-center justify-between py-7 border-b border-border">
+
+      <a href="/" class="font-mono text-accent font-semibold">
+        Rjhond<span class="text-muted">@portfolio</span>
+      </a>
+
+      <nav class="hidden sm:flex gap-7 text-sm text-muted">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="/blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+    </header>
+
+    <!-- Hero -->
+    <section class="py-28 md:py-36">
+
+      <p class="font-mono text-sm text-accent mb-5">
+        <Terminal size={15} class="inline mr-2" />
+        Hello, World. / Welcome to my portfolio
+      </p>
+
+      <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-tight max-w-3xl">
+        Building software.
+        <span class="text-accent">Exploring security.</span>
+        Creating things.
+      </h1>
+
+      <p class="text-muted mt-7 max-w-xl leading-8">
+        I'm a Computer Science student and aspiring software developer
+        interested in cybersecurity, application development,
+        and game development.
+      </p>
+
+      <div class="flex flex-wrap gap-4 mt-9">
+
+        <a
+          href="/projects"
+          class="bg-accent text-background px-5 py-3 rounded-md font-medium text-sm hover:opacity-90"
+        >
+          Explore Projects
+          <ArrowUpRight size={16} class="inline ml-2" />
+        </a>
+
+        <a
+          href="https://github.com/GaliaArjhond"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="border border-border px-5 py-3 rounded-md text-sm"
+        >
+          <Github size={16} class="inline mr-2" />
+          GitHub
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-16 border-t border-border">
+
+      <p class="font-mono text-accent text-sm mb-4">
+        01 / ABOUT
+      </p>
+
+      <h2 class="text-3xl font-semibold mb-5">
+        A little about me.
+      </h2>
+
+      <p class="text-muted leading-8 max-w-2xl">
+        I'm interested in understanding how software works,
+        how systems communicate, and how technology can
+        solve practical problems.
+      </p>
+
+    </section>
+
+    <!-- Areas of Interest -->
+    <section class="py-16 border-t border-border">
+
+      <p class="font-mono text-accent text-sm mb-4">
+        02 / INTERESTS
+      </p>
+
+      <div class="grid md:grid-cols-3 gap-5">
+
+        <article class="bg-surface border border-border p-6 rounded-lg">
+          <Code2 class="text-accent mb-5" size={25} />
+          <h3 class="font-semibold text-lg">Software Development</h3>
+          <p class="text-muted text-sm mt-3 leading-6">
+            Building applications and exploring software architecture.
+          </p>
+        </article>
+
+        <article class="bg-surface border border-border p-6 rounded-lg">
+          <Shield class="text-accent mb-5" size={25} />
+          <h3 class="font-semibold text-lg">Cybersecurity</h3>
+          <p class="text-muted text-sm mt-3 leading-6">
+            Learning networking, Linux, system security,
+            and ethical hacking.
+          </p>
+        </article>
+
+        <article class="bg-surface border border-border p-6 rounded-lg">
+          <Terminal class="text-accent mb-5" size={25} />
+          <h3 class="font-semibold text-lg">Game Development</h3>
+          <p class="text-muted text-sm mt-3 leading-6">
+            Exploring Unity, programming, and game mechanics.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 border-t border-border">
+
+      <p class="font-mono text-accent text-sm mb-4">
+        03 / CONTACT
+      </p>
+
+      <h2 class="text-3xl font-semibold">
+        Let's connect.
+      </h2>
+
+      <p class="text-muted mt-4">
+        Interested in working together or discussing technology?
+      </p>
+
+      <a
+        href="mailto:arjhondgalia8@gmail.com"
+        class="inline-block mt-7 text-accent font-mono"
+      >
+        arjhondgalia8@gmail.com →
+      </a>
+
+    </section>
+
+    <footer class="border-t border-border py-7 text-center text-muted text-xs font-mono">
+      © {new Date().getFullYear()} Rjhond. Built with Astro.
+    </footer>
+
+  </main>
+</MainLayout>

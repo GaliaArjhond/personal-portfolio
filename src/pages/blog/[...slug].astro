@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from "astro:content";
+import MainLayout from "../../layouts/MainLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection(
+    "blog",
+    post => !post.data.draft
+  );
+
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<MainLayout
+  title={`${post.data.title} | Your Name`}
+  description={post.data.description}
+>
+  <main class="max-w-3xl mx-auto px-6 py-20">
+
+    <a href="/blog" class="text-accent text-sm font-mono">
+      ← Back to articles
+    </a>
+
+    <p class="text-accent font-mono text-sm mt-12">
+      {post.data.category}
+    </p>
+
+    <h1 class="text-4xl font-bold mt-4">
+      {post.data.title}
+    </h1>
+
+    <p class="text-muted mt-4">
+      {post.data.description}
+    </p>
+
+    <article class="prose prose-invert mt-12 max-w-none">
+      <Content />
+    </article>
+
+  </main>
+</MainLayout>
